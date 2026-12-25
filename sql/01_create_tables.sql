@@ -1,9 +1,9 @@
 /*
   Step 1: create the database and its tables. SQL Server (T-SQL).
 
-  In Visual Studio: View > SQL Server Object Explorer, connect to
-  (localdb)\MSSQLLocalDB, right-click it, choose New Query, paste or open this
-  file, and press Execute (Ctrl+Shift+E).
+  In Visual Studio Code, with the SQL Server (mssql) extension: open this file,
+  press Run (Ctrl+Shift+E), and connect to .\SQLEXPRESS with Windows
+  Authentication. Use your own server name if it is different.
 
   Safe to run again: it drops and recreates only the tables of this project.
 */

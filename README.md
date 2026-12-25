@@ -1,6 +1,6 @@
 # What drives revenue, and how much do late deliveries hurt reviews?
 
-An analysis of about 98,000 real orders from Olist, a Brazilian online marketplace, using Python (Google Colab), SQL Server (Visual Studio), Excel and Power BI.
+An analysis of about 98,000 real orders from Olist, a Brazilian online marketplace, using Python (Google Colab), SQL Server (Visual Studio Code), Excel and Power BI.
 
 ![Sales page of the Power BI dashboard](outputs/charts/dashboard_sales.png)
 
@@ -24,7 +24,7 @@ An analysis of about 98,000 real orders from Olist, a Brazilian online marketpla
 | Order | Tool | Job | Files |
 |---|---|---|---|
 | 1 | Python in Google Colab | Clean the data, draw charts, compare late and on-time orders fairly, group customers | `colab/olist_analysis.ipynb` |
-| 2 | SQL Server in Visual Studio | Hold the tables and the business rules, answer the main questions | `sql/01` to `sql/04` |
+| 2 | SQL Server in Visual Studio Code | Hold the tables and the business rules, answer the main questions | `sql/01` to `sql/04` |
 | 3 | Microsoft Excel | Check the SQL numbers, pivot tables, what-if sheet for faster delivery | `excel/olist_checks_and_whatif.xlsx` |
 | 4 | Power BI Desktop | Interactive dashboard: Sales, Delivery, Customers | `powerbi/OlistDashboard.pbip` |
 
@@ -36,12 +36,12 @@ Choose **Code > Download ZIP**, unzip it, and rename the folder to `C:\olist-pro
 2. Choose **Runtime > Run all**. The notebook fetches the raw data by itself.
 3. The last cell downloads `olist-export.zip`. You need it only if you changed something: unzip it into `C:\olist-project` and replace the old files.
 
-## 2. SQL in Visual Studio
+## 2. SQL Server in Visual Studio Code
 
-You need the **Data storage and processing** workload. If it is missing, open Visual Studio Installer, choose **Modify**, and tick it. It includes SQL Server Data Tools and LocalDB, a small SQL Server that runs on your own computer.
+You need [SQL Server Express](https://www.microsoft.com/sql-server/sql-server-downloads) (free) and, in Visual Studio Code, Microsoft's **SQL Server (mssql)** extension.
 
-1. In Visual Studio, open `sql/01_create_tables.sql` with **File > Open > File**.
-2. Press **Execute** (Ctrl+Shift+E). When asked for a server, enter `(localdb)\MSSQLLocalDB` with Windows Authentication. If the first try times out, wait a few seconds and try again.
+1. In Visual Studio Code, open `sql/01_create_tables.sql`.
+2. Run it with the **Run** button or Ctrl+Shift+E. When asked for a connection, enter the server name `.\SQLEXPRESS`, choose Windows Authentication, and tick **Trust server certificate**. If your SQL Server has another name, use that one.
 3. Do the same with `02_load_data.sql`, `03_views.sql` and `04_analysis.sql`, in that order.
 
 `02_load_data.sql` ends with a small table in which every line should say OK. If your folder is not `C:\olist-project`, change `@folder` near the top of that file first. The results of `04_analysis.sql` are also saved in `outputs/sql/` for comparison.
