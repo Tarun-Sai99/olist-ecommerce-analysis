@@ -1,0 +1,7 @@
+# Power BI: local cache and personal settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Excel and Jupyter temporary files
+~$*
+.ipynb_checkpoints/

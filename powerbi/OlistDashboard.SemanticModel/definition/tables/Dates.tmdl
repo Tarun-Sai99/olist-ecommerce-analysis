@@ -1,0 +1,52 @@
+table Dates
+	lineageTag: 524e9cbc-7056-50ba-a70d-d0ce73a2f090
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 4897ec18-f9e8-5c30-9cd5-ad4a14cf1dc0
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 63b12d97-a236-5cdd-8451-74ce5dab8876
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 440e5d7b-e800-51dd-b17f-60a1d6290329
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trend
+		dataType: string
+		isHidden
+		lineageTag: 14b965b0-317d-5829-825c-27c4a6bde46b
+		summarizeBy: none
+		sourceColumn: in_trend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dates = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dates.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"year", Int64.Type}, {"month", type date}, {"in_trend", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

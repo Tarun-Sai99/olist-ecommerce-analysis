@@ -1,0 +1,7 @@
+segment,customers,customer_pct,revenue,revenue_pct
+Recent large order,27780,29.25,6158031.29,45.63
+Older large order,19256,20.27,4537420.26,33.62
+Recent small order,25412,26.75,1142529.66,8.47
+Older small order,19647,20.68,905923.11,6.71
+Repeat buyer,2888,3.04,750496.42,5.56
+No spend recorded,7,0.01,0.00,0.00

@@ -1,0 +1,9 @@
+table,issue,rows,action
+orders,Status is delivered but delivery date is missing,8,"Kept for revenue, left out of delivery measures"
+orders,Cancelled order that has a delivery date,6,Left out of revenue and delivery measures
+orders,Delivered before it was handed to the carrier,23,"Kept; total delivery time is still valid, hand-over split is not"
+customers,customer_id is new for every order,3345,Use customer_unique_id to recognise a returning person
+products,No category,610,Labelled 'unknown'
+products,Category has no English name,13,Kept the Portuguese name
+order_items,Orders without any item,775,Revenue is zero; mostly cancelled or unavailable orders
+reviews,More than one review for the same order,551,Kept the latest answer

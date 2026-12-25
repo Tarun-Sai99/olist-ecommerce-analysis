@@ -1,0 +1,4 @@
+# Keep CSV line endings as they are: the SQL load script expects LF
+*.csv -text
+*.xlsx binary
+*.png binary

@@ -1,0 +1,5 @@
+/// Folder that holds the four CSV files. Must end with a backslash.
+expression DataFolder = "C:\olist-project\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fce00c43-b135-5431-9cfc-3fa2474ac4e9
+
+	annotation PBI_ResultType = Text

@@ -1,0 +1,32 @@
+table Customers
+	lineageTag: 0c34eb3c-c8c7-5d37-a8d6-f78e855c8cac
+
+	column customer_unique_id
+		dataType: string
+		isKey
+		isHidden
+		lineageTag: 180739c5-744d-5d24-b95a-d516efa32cbf
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: e8d33587-564e-57c7-9f4b-ffb9d97b59b2
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "customers.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_unique_id", type text}, {"segment", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

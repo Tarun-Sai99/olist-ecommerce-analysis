@@ -1,0 +1,190 @@
+table Orders
+	lineageTag: 54057b78-f6d2-56ae-a05c-b749388b5c18
+
+	/// Item prices without freight. Cancelled and unavailable orders are not in the data.
+	measure 'Revenue' = SUM(Orders[order_revenue])
+		formatString: \R\$ #,##0
+		lineageTag: 3a6c0d36-90fe-52e9-9a31-95dfa42f8ddf
+
+	measure 'Order Count' = COUNTROWS(Orders)
+		formatString: #,##0
+		lineageTag: 5da3e4bc-d23c-57db-b544-2f37c608cd4b
+
+	measure 'Revenue per Order' = DIVIDE([Revenue], [Order Count])
+		formatString: \R\$ #,##0.00
+		lineageTag: 706ed9dc-50aa-5672-897e-1219435561b4
+
+	measure 'Customer Count' = DISTINCTCOUNT(Orders[customer_unique_id])
+		formatString: #,##0
+		lineageTag: 79bb5937-1fdd-5214-852d-a3d9292cd8dc
+
+	measure 'Revenue per Customer' = DIVIDE([Revenue], [Customer Count])
+		formatString: \R\$ #,##0.00
+		lineageTag: 188420c2-0f3a-5a5a-9b27-94c1ae9adbe6
+
+	/// Customers with more than one order in the current selection.
+	measure 'Repeat Customers' = COUNTROWS(FILTER(VALUES(Orders[customer_unique_id]), [Order Count] > 1))
+		formatString: #,##0
+		lineageTag: de426769-8109-5dc6-b830-b42e7e7cd715
+
+	measure 'Repeat Customer %' = DIVIDE([Repeat Customers], [Customer Count])
+		formatString: 0.0%
+		lineageTag: 75927349-87f2-54f0-a15c-146466fa15ed
+
+	measure 'Delivered Orders' = COUNT(Orders[is_late])
+		formatString: #,##0
+		lineageTag: 079b613d-24ad-5a2c-94f7-1fcafb1401f9
+
+	/// Delivered on a later calendar day than promised.
+	measure 'Late Orders' = SUM(Orders[is_late])
+		formatString: #,##0
+		lineageTag: 99b2f570-34fc-51d7-8d23-1d4e2c2fdb99
+
+	measure 'Late %' = DIVIDE([Late Orders], [Delivered Orders])
+		formatString: 0.0%
+		lineageTag: 73a1013c-0ca6-5fa8-b679-8dbd12456109
+
+	measure 'Average Review' = AVERAGE(Orders[review_score])
+		formatString: 0.00
+		lineageTag: 24e4c9c9-d059-5765-b44e-8d9d45a6c3d2
+
+	measure 'Average Delivery Days' = AVERAGE(Orders[delivery_days])
+		formatString: 0.0
+		lineageTag: fb2b4f31-8301-5baa-ace1-ac24917ecde9
+
+	column order_id
+		dataType: string
+		isKey
+		isHidden
+		lineageTag: b0c5d2ee-dd02-5096-8be0-cb8e1e5441da
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: 82f6d37d-1888-5a21-a603-da8d99f290c5
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ad394559-ba0c-52f1-b8c3-720d7d6300b5
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 3c5806ea-a4a8-5442-a306-e804168fd8e1
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column items
+		dataType: int64
+		formatString: 0
+		lineageTag: b328f43d-0130-56e6-9970-c7a0e0bd9069
+		summarizeBy: none
+		sourceColumn: items
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_revenue
+		dataType: double
+		lineageTag: a8dccbe8-9002-58c9-94b7-b86c1585dd8c
+		summarizeBy: none
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight
+		dataType: double
+		lineageTag: a7c4a488-823f-586a-90ce-1966a1153986
+		summarizeBy: none
+		sourceColumn: freight
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 418a6b80-d95c-5cae-b391-4ff533778d72
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column promised_days
+		dataType: int64
+		formatString: 0
+		lineageTag: b6809bde-8daa-53f8-9833-1c40f3105a13
+		summarizeBy: none
+		sourceColumn: promised_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_late
+		dataType: int64
+		formatString: 0
+		lineageTag: 10a26960-e7db-5273-a7de-25d11370593f
+		summarizeBy: none
+		sourceColumn: days_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: int64
+		formatString: 0
+		lineageTag: f6b5617b-7199-5ac1-ae28-0d34efb22db9
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: bd9ad2de-3cab-5030-9239-97deda041331
+		summarizeBy: none
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_group
+		dataType: string
+		lineageTag: 7f6aa8b3-f984-57db-af41-ebc2fb1edcba
+		summarizeBy: none
+		sourceColumn: delivery_group
+		sortByColumn: delivery_group_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_group_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4918e3ea-0461-5d9f-a436-3b81c27e4366
+		summarizeBy: none
+		sourceColumn: delivery_group_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "orders.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"customer_unique_id", type text}, {"order_date", type date}, {"state", type text}, {"items", Int64.Type}, {"revenue", type number}, {"freight", type number}, {"delivery_days", Int64.Type}, {"promised_days", Int64.Type}, {"days_late", Int64.Type}, {"is_late", Int64.Type}, {"review_score", Int64.Type}, {"delivery_group", type text}, {"delivery_group_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

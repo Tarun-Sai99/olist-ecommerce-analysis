@@ -1,0 +1,7 @@
+delivery,orders,avg_review,bad_review_pct,reviewed_before_delivery_pct
+1. More than 7 days early,71303,4.317,9.0,0.2
+2. 1 to 7 days early,17341,4.201,10.2,0.2
+3. On the promised day,1292,4.034,12.4,0.6
+4. 1 to 3 days late,1870,3.291,32.1,22.5
+5. 4 to 7 days late,1802,2.103,67.7,77.3
+6. More than 7 days late,2862,1.696,79.3,97.3
